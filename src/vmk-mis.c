@@ -674,7 +674,7 @@ db2_delete (vmk_dev *dev, uint8_t type, const uint8_t id[16])
 void
 vmk_db_records_free (vmk_record *records, size_t n)
 {
-  for (size_t i = 0; i < n; i++)
+  for (size_t i = 0; records && i < n; i++)
     free (records[i].payload);
   free (records);
 }

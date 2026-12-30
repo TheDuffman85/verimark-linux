@@ -546,7 +546,11 @@ open_thread (GTask *task, gpointer source, gpointer data, GCancellable *cancella
       g_task_return_error (task, g_steal_pointer (&error));
       return;
     }
-  self->vmk = vmk_dev_new (&t);
+  if (!(self->vmk = vmk_dev_new (&t)))
+    {
+      r = VMK_E_NOMEM;
+      goto fail;
+    }
   if ((r = vmk_get_version (self->vmk, &v)))
     goto fail;
   vmk_pairing_path (v.serial, path, sizeof path);
