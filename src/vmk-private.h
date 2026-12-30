@@ -103,6 +103,8 @@ void     vmk_tls_free (vmk_tls *tls);
 /* runs the complete handshake over the device transport */
 int      vmk_tls_handshake (vmk_dev *dev, vmk_tls *tls);
 bool     vmk_tls_established (vmk_tls *tls);
+/* ends the session on the host side; every further record is refused */
+void     vmk_tls_abort (vmk_tls *tls);
 /* encrypt one application data record */
 int      vmk_tls_wrap (vmk_tls *tls, const uint8_t *in, size_t in_len, uint8_t **out, size_t *out_len);
 /* decrypt reply records; returns concatenated application data */
