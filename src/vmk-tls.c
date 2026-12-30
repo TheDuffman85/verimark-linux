@@ -136,6 +136,13 @@ vmk_tls_established (vmk_tls *tls)
   return tls && tls->state == STATE_ESTABLISHED;
 }
 
+void
+vmk_tls_abort (vmk_tls *tls)
+{
+  if (tls)
+    tls->state = 0;
+}
+
 size_t
 vmk_tls_overhead (vmk_tls *tls)
 {

@@ -268,7 +268,7 @@ vmk_cmd (vmk_dev *dev, const uint8_t *cmd, size_t cmd_len,
 {
   uint8_t *wire = NULL, *in = NULL, *plain = NULL;
   size_t wire_len, in_size, in_len = 0, plain_len = 0;
-  bool tls = vmk_tls_established (dev->tls);
+  bool tls = vmk_tls_established (dev->tls), answered = false;
   uint16_t st;
   int r;
 
@@ -330,6 +330,7 @@ vmk_cmd (vmk_dev *dev, const uint8_t *cmd, size_t cmd_len,
       r = VMK_E_PROTO;
       goto out;
     }
+  answered = true;
   st = get_le16 (plain);
   if (status)
     *status = st;
@@ -346,6 +347,11 @@ vmk_cmd (vmk_dev *dev, const uint8_t *cmd, size_t cmd_len,
   if (reply_len)
     *reply_len = plain_len;
 out:
+  /* A reply that is still under way carries the sequence number expected for
+   * the next one, so it would pass for the answer to the next command: a
+   * withheld "match" for the next finger. */
+  if (tls && !answered)
+    vmk_tls_abort (dev->tls);
   if (tls)
     free (wire);
   free (in);
