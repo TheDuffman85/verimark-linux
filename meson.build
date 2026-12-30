@@ -60,3 +60,8 @@ test('tls', executable('test-tls',
 # A spoofed sensor that claims to be unprovisioned must not get a clear session.
 test('session', executable('test-session', 'tests/test-session.c',
   dependencies: vmk_dep))
+
+# Damaged, forged, late and missing replies must never count as a match.
+test('match', executable('test-match', 'tests/test-match.c', 'tests/sim-sensor.c',
+  dependencies: vmk_dep),
+  timeout: 120)
